@@ -59,6 +59,7 @@ async function persistContextSession(
     ...StagehandConfig,
     browserbaseSessionCreateParams: {
       projectId: BROWSERBASE_PROJECT_ID,
+      proxies: true,
       browserSettings: {
         context: {
           id: contextId,
@@ -103,6 +104,7 @@ async function openPersistedContextSession(
     ...StagehandConfig,
     browserbaseSessionCreateParams: {
       projectId: BROWSERBASE_PROJECT_ID,
+      proxies: true,
       browserSettings: {
         context: {
           id: contextId,
@@ -119,98 +121,44 @@ async function openPersistedContextSession(
     console.log("Navigating to: https://www.rec.us/alicemarble");
     await page.goto("https://www.rec.us/alicemarble");
         
-    // Step 2: Perform action
-    console.log("Performing action: click the date picker showing \"Tue, August 19\"");
-    await page.act({
-      description: `click the date picker showing "Tue, August 19"`,
-      method: "click",
-      arguments: [],
-      
-      selector: "xpath=/html[1]/body[1]/div[1]/main[1]/div[2]/section[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/input[1]"
-    });
+   // Step 2: Perform action
+   console.log(
+    `Performing action: click the date dropdown showing today's date`,
+  );
+  await page.act({
+    action: `click the date dropdown showing today's date"`,
+  });
 
-    // Step 3: Perform action
-    console.log("Performing action: click on Saturday the 23rd");
-    await page.act({
-      description: `click on Saturday the 23rd`,
-      method: "click",
-      arguments: [],
-      selector: "xpath=/html[1]/body[1]/div[1]/main[1]/div[2]/section[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[2]/div[2]/div[4]/div[7]"
-    });
+  // Step 3: Perform action
+  console.log(`Performing action: click on Saturday August 23rd`);
+  await page.act({
+    action: `click on the first saturday from the dropwdown calendar`,
+  });
 
-    // Step 4: Perform action
-    console.log("Performing action: click the date picker showing \"Sat, August 23\"");
-    await page.act({
-      description: `click the date picker showing "Sat, August 23"`,
-      method: "click",
-      arguments: [],
-      selector: "xpath=/html[1]/body[1]/div[1]/main[1]/div[2]/section[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/input[1]"
-    });
+  // Step 4: Perform action
+  console.log(
+    `Performing action: click the date dropdown showing "Sat, August 23"`,
+  );
+  await page.act({
+    action: `click the date showing saturday`,
+  });
 
-    // Step 5: Perform action
-    console.log("Performing action: click on Friday the 22nd");
-    await page.act({
-      description: `click on Friday the 22nd`,
-      method: "click",
-      arguments: [],
-      selector: "xpath=/html[1]/body[1]/div[1]/main[1]/div[2]/section[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[2]/div[2]/div[4]/div[6]"
-    });
+  // Step 5: Perform action
+  console.log(`Performing action: click on Monday August 25th`);
+  await page.act({
+    action: `if there are available times for this saturday then click on the allotted times. if there are no times available click the calendar drop down button (where it shows the date) and click on the next available monday`,
+  });
 
-    // Step 6: Perform action
-    console.log("Performing action: click the 9:00 AM 90 button");
-    await page.act({
-      description: `click the 9:00 AM 90 button`,
-      method: "click",
-      arguments: [],
-      selector: "xpath=/html[1]/body[1]/div[1]/main[1]/div[2]/section[1]/div[1]/div[1]/div[3]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/button[1]"
-    });
+  await page.act({
+    action: "click on the Monday from the calendar and check for available times"
+  })
 
-    // Step 7: Perform action
-    console.log("Performing action: click the Select participant dropdown");
-    await page.act({
-      description: `click the Select participant dropdown`,
-      method: "click",
-      arguments: [],
-      selector: "xpath=/html[1]/body[1]/div[3]/div[1]/div[1]/div[2]/div[1]/button[1]"
-    });
+  // Step 6: Perform action
+  console.log(`Performing action: click the 9:00 AM 90 button`);
+  await page.act({
+    action: `once you have clicked on an alloted time then in the reservation form click on the participant drop down and select my name - Matthew McTighe and click the Book button`,
+  });
 
-    // Step 8: Perform action
-    console.log("Performing action: click the MM Matthew McTighe Account Owner option");
-    await page.act({
-      description: `click the MM Matthew McTighe Account Owner option`,
-      method: "click",
-      arguments: [],
-      selector: "xpath=/html[1]/body[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[1]"
-    });
-
-    // Step 9: Perform action
-    console.log("Performing action: click the BOOK button");
-    await page.act({
-      description: `click the BOOK button`,
-      method: "click",
-      arguments: [],
-      selector: "xpath=/html[1]/body[1]/div[3]/div[2]/div[1]/button[1]"
-    });
-
-    // Step 10: Perform action
-    console.log("Performing action: click the SEND CODE button");
-    await page.act({
-      description: `click the SEND CODE button`,
-      method: "click",
-      arguments: [],
-      selector: "xpath=/html[1]/body[1]/div[3]/div[1]/div[1]/div[2]/button[1]"
-    });
-
-    console.log("Workflow completed successfully");
-    
-    announce(
-      `Opening the debugger URL in your default browser. This session should take you to the logged in page if the context was persisted. ${chalk.red(
-        "If not, try deleting context.txt and running npm run start again.",
-      )}`,
-    );
-    await openDebuggerUrl(stagehand.browserbaseSessionID!);
-    await waitForEnter();
-    
   } catch (error) {
     console.error("Workflow failed:", error);
     announce(
